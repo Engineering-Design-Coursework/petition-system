@@ -1,36 +1,68 @@
 # Proje Planı
 
-**Son güncelleme:** 24 Ekim 2026
+**Son güncelleme:** 4 Aralık 2026
 
 Görev dağılımı (kim aldı, ne zaman bitti) ekibin Google Sheets tablosunda, **"PROJE-TASK MANAGEMENT"**, tutulur.
 Kodlama görevlerinin durumu için: `python scripts/check.py` (en altta ✅ / ⏳ tablosu).
-Bu dosyada yalnızca takvim ve tabloda olmayan ekip işleri var.
+Bu dosyada takvim, teslim kuralları ve tabloda olmayan ekip işleri yer alır.
 
 ## Takvim
 
-| Faz | Tarih | Hedef | Son teslim |
+| Faz | Tarih | Hedef | Son teslim / Durum |
 |---|---|---|---|
-| 0 — Kurulum | 13–16 Eki | İskelet, CI, belgeler, sözleşme testleri, Firebase projesi | 16 Eki |
-| 1 — Kampanya çekirdeği | 17–23 Eki | Kampanya oluştur/listele/detay/ara (demo modunda çalışır) | 23 Eki |
-| 2 — İmza ve doğrulama | 24–30 Eki | Firebase girişi, tekil imza, canlı ilerleme, paylaşım | 30 Eki |
-| Ara rapor | 31 Eki–1 Kas | Rapor son hali, ekran görüntüleri, PDF | **≈ 2 Kas** |
-| Vize haftası | 2–9 Kas | Yalnızca hata düzeltme | — |
-| 3–4 — Kalite, yayın, final | 10 Kas–6 Ara | T3.x görevleri, kabul testi, final rapor, sunum | **14. hafta ≈ 7–11 Ara** |
+| 0 — Kurulum | 13–16 Eki | İskelet, CI, belgeler, sözleşme testleri, Firebase projesi | ✅ Tamamlandı |
+| 1 — Kampanya çekirdeği | 17–26 Eki | Kampanya oluştur/listele/detay/ara, mobil uyum (T1.1–T1.8) | ✅ Tamamlandı |
+| 2 — İmza ve doğrulama | 22–30 Eki | Firebase girişi, tekil imza, canlı ilerleme, paylaşım, Firestore (T2.1–T2.8) | ✅ Tamamlandı |
+| Ara rapor | 31 Eki | 197 test (%96 kapsam), Render + gerçek Firebase doğrulaması, ara rapor | ✅ Tamamlandı |
+| Vize haftası | 2–9 Kas | Ara dönem / hata düzeltme | ✅ Geçti |
+| 3 — Özellik ve kalite | 4–11 Ara | T3.1–T3.8 (kampanya kapatma, CI kapıları, mutation, emulator, E2E, duman testi, a11y) | **11 Ara** |
+| 4 — Kabul testi ve ölçüm | 12–14 Ara | UAT (≥ 5 öğrenci), NFR-3 yerel yanıt süresi ölçümü (< 500 ms), hata düzeltme | **14 Ara** |
+| Final raporu | 15–18 Ara | Final raporu, yeni bulgular ve ekran görüntüleri, PDF teslimi | **18 Ara, 23:59** |
+| Final sunumu | 19–25 Ara | Ayrı sunum dosyası, demo hazırlığı, zamanlama provası | **25 Ara** |
 
-> Tarihler ara raporun 9. haftaya (≈ 2 Kasım) denk geldiği varsayımıyla hesaplandı. Kesin tarihler açıklanınca güncellenecek.
-> Faz 1'in kalan görevleri (T1.6, T1.7, T1.8) Faz 2 haftasında bitirilecek.
+## Faz 3 — Özellik ve kalite (4–11 Aralık)
 
-## Ekip işleri (ara rapordan önce)
-- [ ] Her ekip üyesi kendi bilgisayarında README'deki kurulumu yapıp `python scripts/check.py` ile "HER ŞEY TAMAM" görür
-- [ ] Gereksinim listesini ([TEST_STRATEGY §2](TEST_STRATEGY.md#2-gereksinimler)) birlikte okuyup onaylayın (testability review)
-- [ ] GitHub → Settings → Branches: `main` için "Require status checks (CI) to pass" kuralı
-- [ ] Proje adına karar verin (raporda ve sitede kullanılacak)
+Görev dağılımı Google Sheets'te yapılır; önerilen sıra:
 
-## Ara rapor (31 Ekim – 1 Kasım, teslim ≈ 2 Kasım)
-- [ ] `docs/report/INTERIM_REPORT.md` son okuma, yazar bilgileri ve katkılar (her üye kendi paragrafını yazar)
-- [ ] Ekran görüntüleri (ana sayfa, oluşturma formu, detay + ilerleme çubuğu, giriş, CI özeti, coverage raporu)
-- [ ] Kaynakların (APA 7) doğrulanması — "(verify)" notlarının kaldırılması
-- [ ] Bölüm şablonuna (Word) aktarma ve PDF çıktısı; kodlar ekte kod biçimlendirme aracıyla
+1. **T3.2** Coverage kapısı (%85) — `.github/workflows/ci.yml` (`NFR-4`)
+2. **T3.7** `pip-audit` güvenlik taraması — `.github/workflows/ci.yml`
+3. **T3.1** Kampanyayı kapatma — `app/services/petition_service.py` + route/şablon (`FR-10`, önce sözleşme testleri)
+4. **T3.8** Erişilebilirlik kontrolü — `app/templates/`
+5. **T3.3** Mutation testing (`mutmut`) — `.github/workflows/`
+6. **T3.4** Firestore Emulator testleri — `tests/integration/`
+7. **T3.5** Playwright uçtan uca (E2E) testler — `tests/e2e/`
+8. **T3.6** Render'a güncel yayın + duman testi
 
-## Vizelerden sonra (10 Kasım – 6 Aralık)
-T3.x görevleri (tabloda), kabul testi (UAT), final raporu ve sunum. Ayrıntılı plan vizelerden sonra yapılacak.
+## Faz 4 — Kabul testi ve ölçüm (12–14 Aralık)
+
+- [ ] En az 5 öğrenciyle kabul testi (UAT) ve kısa geri bildirim özeti
+- [ ] Yerel yanıt süresi ölçümü (`NFR-3`: < 500 ms)
+- [ ] Görev tablosundaki elle deneme satırlarının (demo modu + gerçek Firebase) güncellenmesi
+- [ ] UAT sırasında bulunan ufak hataların giderilmesi
+
+## Final raporu (15–18 Aralık — son teslim: 18 Aralık 2026, 23:59)
+
+**Teslim kuralları:**
+- **Alıcı:** `cen317engineeringdesign@gmail.com`
+- **Format:** `.pdf` *(kesinlikle `.docx` veya `.pdf` dışı formatta gönderilmeyecek)*
+- **Konu:** Yalnızca takım bilgisi (örn. `24. Takım`) — **proje konusu kesinlikle yazılmayacak**
+
+**Yapılacaklar:**
+- [ ] Faz 3–4 sonuçlarının (kampanya kapatma, coverage kapısı, mutation skoru, emulator/E2E testleri, `pip-audit`, erişilebilirlik, UAT ve performans ölçümü) rapora eklenmesi
+- [ ] Güncel ekran görüntüleri ve CI/test özetleri
+- [ ] Ara rapordaki `(verify year)` notunun doğrulanıp kaldırılması ve kaynakların (APA 7) son kontrolü
+- [ ] Bölüm Word şablonuna aktarım, kod eklerinin biçimlendirilmesi ve `.pdf` dışa aktarımı
+- [ ] 18 Aralık 23:59'dan önce e-posta gönderimi
+
+## Final sunumu (19–25 Aralık — tarih: 25 Aralık 2026)
+
+**Sunum kuralları:**
+- Raporun kendisi değil, **rapor ve proje üzerinden hazırlanmış ayrı bir sunum dosyası** sunulacak
+- **Süre:** 15 dakika sunum + 5 dakika soru-cevap
+- **Katılım:** Tüm takım üyeleri (Süleyman, Emir, Görkem) katılacak
+- Saat bilgisi duyurulduğunda buraya eklenecek
+
+**Yapılacaklar:**
+- [ ] Sunum dosyasının hazırlanması (problem, mimari, güvenlik/mükerrer imza engeli, TDD + test teknikleri, canlı/kayıtlı demo, Faz 3–4 kalite ve UAT sonuçları)
+- [ ] Ekip içi süre paylaşımı (kişi başı ~5 dk) ve en az bir tam zamanlamalı prova
+- [ ] Canlı demo için yedek ekran kaydı hazırlanması

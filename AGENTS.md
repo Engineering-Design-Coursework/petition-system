@@ -80,5 +80,6 @@ FastAPI + Jinja2 (sunucu tarafında HTML) + htmx (ilerleme çubuğu yoklaması) 
 - `docs/TEST_STRATEGY.md`: sözleşme, risk tablosu, kapsam/mutation sonuçları değişirse.
 
 ## Takvim (özet)
-Ara rapor ≈ **2 Kasım 2026** (kesin tarih bekleniyor), 2–9 Kasım vizeler, final rapor + sunum 14. hafta (≈ 7–11 Aralık 2026).
-Ayrıntı: `docs/PROJECT_PLAN.md`.
+Faz 0–2 ve ara rapor tamamlandı (31 Ekim 2026). Faz 3–4 (4–14 Aralık), **Final raporu teslimi: 18 Aralık 2026 23:59**
+(`.pdf`, `cen317engineeringdesign@gmail.com`, konu yalnızca takım numarası), **Final sunumu: 25 Aralık 2026**
+(15 dk sunum + 5 dk soru-cevap, ayrı sunum dosyası). Ayrıntı: `docs/PROJECT_PLAN.md`.
