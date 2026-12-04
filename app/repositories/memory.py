@@ -74,3 +74,7 @@ class InMemoryPetitionRepository:
 
     def has_signed(self, petition_id: str, uid: str) -> bool:
         return (petition_id, uid) in self._signatures
+
+    def close_petition(self, petition_id: str) -> Petition:
+        """GÖREV T3.1 — Kampanyayı CLOSED yapıp kopyasını döner; yoksa PetitionNotFoundError."""
+        raise NotImplementedError

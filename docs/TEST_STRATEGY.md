@@ -66,9 +66,14 @@ Testler bu adları `import` eder; kod bu adlarla yazılmak zorundadır. Sözleş
 | `app/services/signature_service.py` | `SignatureService(repo, clock)`: `sign(user, petition_id) -> int` | imza iş mantığı | T2.2 |
 | `app/auth/verifier.py` | `TokenVerifier` (Protocol), `StubTokenVerifier`, `FirebaseTokenVerifier(verify_fn)`, `InvalidTokenError` | token → kullanıcı | T2.4 |
 | `app/clock.py` | `Clock` (Protocol), `SystemClock`, `FixedClock` | saat | hazır |
-| `app/routes/pages.py` | `GET /`, `/health`, `/petitions`, `/petitions/new`, `POST /petitions`, `/petitions/{id}`, `/petitions/{id}/progress`, `POST /petitions/{id}/sign`, `/search?q=` | sayfalar | T1.7, T2.5 |
+| `app/routes/pages.py` | `GET /`, `/health`, `/petitions`, `/petitions/new`, `POST /petitions`, `/petitions/{id}`, `/petitions/{id}/progress`, `POST /petitions/{id}/sign`, `POST /petitions/{id}/close`, `/search?q=` | sayfalar | T1.7, T2.5, T3.1 |
 | `app/routes/auth.py` | `GET /login`, `POST /session` (form ya da JSON), `POST /logout` | giriş/çıkış | hazır |
 | `app/templates/login.html`, `app/static/js/auth.js` | Firebase modunda `data-email-form`, `data-phone-form`, `#firebase-login[data-config][data-next]` | Firebase girişi | T2.7 |
+| `app/domain/errors.py` | `NotAuthorizedError` | yetki hatası | hazır (T3.1) |
+| `app/repositories/base.py`, `memory.py`, `firestore.py` | `close_petition(petition_id) -> Petition` | kampanyayı kapatma (depo) | T3.1 |
+| `app/services/petition_service.py` | `close(user, petition_id) -> Petition` | kampanyayı kapatma (servis) | T3.1 |
+| `scripts/smoke_test.py` | `run_smoke_test(base_url, fetch_fn) -> list[str]`, `main(argv) -> int` | yayın duman testi | T3.6 |
+| `.github/workflows/ci.yml`, `pyproject.toml`, `app/templates/` | coverage kapısı (%85), `mutmut`, `pip-audit`, ARIA/etiket erişilebilirliği | Faz 3 kalite | T3.2, T3.3, T3.7, T3.8 |
 
 ## 5. Test seviyeleri ve piramit (Hafta 1–2)
 

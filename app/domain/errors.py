@@ -26,3 +26,7 @@ class NotEligibleError(Exception):
     def __init__(self, reason):
         super().__init__(str(reason))
         self.reason = reason
+
+
+class NotAuthorizedError(Exception):
+    """Kullanıcının bu işlem için yetkisi yok (ör. başkasının kampanyasını kapatma)."""

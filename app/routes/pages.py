@@ -187,6 +187,18 @@ def petition_sign(request: Request, petition_id: str):
     return RedirectResponse(url=f"/petitions/{petition_id}?signed=1", status_code=303)
 
 
+@router.post("/petitions/{petition_id}/close", name="petition_close")
+def petition_close(request: Request, petition_id: str):
+    """GÖREV T3.1 — Kampanyayı sahibi adına imzaya kapatır.
+
+    - Giriş yapılmamışsa login_redirect(f"/petitions/{petition_id}") döner.
+    - petition_service(request).close(user, petition_id) çağırır.
+    - NotAuthorizedError yakalanırsa 403 ile detay sayfasını Türkçe hata mesajıyla çizer.
+    - Başarılıysa 303 ile /petitions/{petition_id}?closed=1 adresine yönlendirir.
+    """
+    raise NotImplementedError
+
+
 @router.get("/search", name="search")
 def search(request: Request, q: str = ""):
     results = petition_service(request).search(q)
