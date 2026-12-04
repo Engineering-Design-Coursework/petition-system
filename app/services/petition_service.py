@@ -59,3 +59,12 @@ class PetitionService:
             return []
         else:
             return self.repo.search(query=query, limit=limit)
+
+    def close(self, user: User, petition_id: str) -> Petition:
+        """GÖREV T3.1 — Kampanyayı yalnızca sahibi imzaya kapatabilir.
+
+        - Kampanya yoksa PetitionNotFoundError fırlat.
+        - `petition.owner_uid != user.uid` ise NotAuthorizedError fırlat.
+        - Aksi halde self.repo.close_petition(petition_id) sonucunu döner.
+        """
+        raise NotImplementedError

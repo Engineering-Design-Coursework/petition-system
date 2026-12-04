@@ -33,3 +33,11 @@ class PetitionRepository(Protocol):
     def has_signed(self, petition_id: str, uid: str) -> bool:
         """Bu kullanıcı bu kampanyayı imzalamış mı?"""
         ...
+
+    def close_petition(self, petition_id: str) -> Petition:
+        """Kampanyanın durumunu CLOSED yapar ve güncellenmiş kopyasını döner.
+
+        Kampanya yoksa PetitionNotFoundError fırlatır.
+        Zaten kapalıysa hata vermeden CLOSED halini döner.
+        """
+        ...

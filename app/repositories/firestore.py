@@ -139,3 +139,10 @@ class FirestorePetitionRepository:
     def has_signed(self, petition_id: str, uid: str) -> bool:
         signature_id = f"{petition_id}_{uid}"
         return self._db.collection("signatures").document(signature_id).get().exists
+
+    def close_petition(self, petition_id: str) -> Petition:
+        """GÖREV T3.1 — Firestore'da kampanyanın status alanını CLOSED yapar ve güncellenmiş halini döner.
+
+        Kampanya yoksa PetitionNotFoundError fırlatır.
+        """
+        raise NotImplementedError
