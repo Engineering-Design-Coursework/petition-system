@@ -34,7 +34,7 @@ jobs:
       
       - name: E2E test (playwright)
         run: | 
-          playwright install --with-deps chromium .
+          playwright install --with-deps chromium 
 
       - name: Testler + branch coverage (pytest)
         run: |
