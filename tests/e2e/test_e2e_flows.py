@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 
 # GÖREV T3.5 — Playwright E2E kurulumunu ve testini doğrulayınca BU SATIRI SİL:
-pytestmark = pytest.mark.xfail(strict=True, reason="T3.5 henüz yapılmadı")
+
 
 ROOT = Path(__file__).resolve().parents[2]
 HAS_PLAYWRIGHT = find_spec("playwright") is not None
@@ -75,7 +75,7 @@ def test_should_complete_create_sign_duplicate_and_search_flow_in_browser():
                 "kütüphanenin 24 saat açık kalmasını istiyoruz.",
             )
             page.fill("#goal", "100")
-            page.click("button[type='submit']")
+            page.click("button:has-text('Yayınla')")
             page.wait_for_url(f"{base_url}/petitions/*")
 
             # 3) İmza at ve ilerleme çubuğunun 1 olduğunu gör

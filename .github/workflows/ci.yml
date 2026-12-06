@@ -31,6 +31,10 @@ jobs:
         run: |
           ruff check .
           ruff format --check .
+      
+      - name: E2E test (playwright)
+        run: | 
+          platwright install --with-deps chromium .
 
       - name: Testler + branch coverage (pytest)
         run: |
