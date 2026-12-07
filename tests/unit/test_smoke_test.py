@@ -1,11 +1,6 @@
 """T3.6 — Render yayın duman testi (scripts/smoke_test.py). Sahte HTTP istemcisi, ağsız."""
 
-import pytest
-
 from scripts.smoke_test import main, run_smoke_test
-
-# GÖREV T3.6 — kodu yazınca BU SATIRI SİL:
-pytestmark = pytest.mark.xfail(strict=True, reason="T3.6 henüz yapılmadı")
 
 
 def test_should_return_no_errors_when_all_endpoints_are_healthy():
