@@ -18,7 +18,8 @@ ENDPOINTS = ("/health", "/", "/petitions", "/search")
 def _http_get(url: str) -> tuple[int, str]:
     """Verilen adrese HTTP GET isteği atar ve (durum_kodu, gövde) döner."""
     try:
-        with urlopen(url, timeout=10) as response:
+        # Render ücretsiz plan uyku modundan uyanması ~30-50 sn sürebilir
+        with urlopen(url, timeout=60) as response:
             body = response.read().decode("utf-8", errors="replace")
             return response.status, body
     except HTTPError as exc:

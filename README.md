@@ -16,7 +16,7 @@ Kullanıcılar toplumsal ya da kurum içi sorunlar için **imza kampanyası baş
 | Veritabanı | Google Firestore (Firebase yokken bellek içi demo veritabanı) |
 | Test | pytest, pytest-cov, FastAPI TestClient, ruff |
 | CI | GitHub Actions |
-| Yayın | Render |
+| Yayın | Render — https://petition-system-7sjp.onrender.com |
 
 Belgeler: [Proje planı](docs/PROJECT_PLAN.md) · [Test stratejisi](docs/TEST_STRATEGY.md) ·
 [Mimari kararlar](docs/DECISIONS.md) · [Ara rapor](docs/report/INTERIM_REPORT.md)
@@ -84,7 +84,7 @@ python scripts/check.py                          # her şey: stil düzeltme + st
 pytest                                           # sadece testler
 pytest tests/unit/test_progress.py               # tek bir dosya
 pytest --cov=app --cov-branch --cov-report=html  # kapsam (coverage) raporu -> htmlcov/index.html
-python scripts/smoke_test.py https://uygulama-adresi.onrender.com  # yayın sonrası duman testi
+python scripts/smoke_test.py https://petition-system-7sjp.onrender.com  # yayın sonrası duman testi
 ```
 
 Firestore Emulator ile gerçek Firestore entegrasyon testlerini çalıştırmak için (Firebase CLI + Java gerekir):
