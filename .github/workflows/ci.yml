@@ -1,5 +1,5 @@
 # Her pull request'te ve main'e her push'ta otomatik kontrol (CEN315 Hafta 3: CI pipeline).
-# Sıra: statik analiz -> testler + coverage -> özet tablo -> coverage raporu (indirilebilir)
+# Sıra: statik analiz -> tarayıcı kurulumu -> testler + coverage -> özet tablo -> coverage raporu (indirilebilir)
 name: CI
 
 on:
@@ -31,10 +31,9 @@ jobs:
         run: |
           ruff check .
           ruff format --check .
-      
-      - name: E2E test (playwright)
-        run: | 
-          playwright install --with-deps chromium 
+
+      - name: Playwright tarayıcılarını kur
+        run: playwright install --with-deps chromium
 
       - name: Testler + branch coverage (pytest)
         run: |
