@@ -85,6 +85,7 @@ pytest                                           # sadece testler
 pytest tests/unit/test_progress.py               # tek bir dosya
 pytest --cov=app --cov-branch --cov-report=html  # kapsam (coverage) raporu -> htmlcov/index.html
 python scripts/smoke_test.py https://petition-system-7sjp.onrender.com  # yayın sonrası duman testi
+python scripts/measure_latency.py                # yerel yanıt süresi ölçümü (NFR-3 < 500 ms)
 ```
 
 Firestore Emulator ile gerçek Firestore entegrasyon testlerini çalıştırmak için (Firebase CLI + Java gerekir):

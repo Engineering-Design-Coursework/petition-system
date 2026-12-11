@@ -1,6 +1,6 @@
 # Proje Planı
 
-**Son güncelleme:** 4 Aralık 2026
+**Son güncelleme:** 11 Aralık 2026
 
 Görev dağılımı (kim aldı, ne zaman bitti) ekibin Google Sheets tablosunda, **"PROJE-TASK MANAGEMENT"**, tutulur.
 Kodlama görevlerinin durumu için: `python scripts/check.py` (en altta ✅ / ⏳ tablosu).
@@ -36,7 +36,7 @@ Görev dağılımı Google Sheets'te yapılır; önerilen sıra:
 ## Faz 4 — Kabul testi ve ölçüm (12–14 Aralık)
 
 - [ ] En az 5 öğrenciyle kabul testi (UAT) ve kısa geri bildirim özeti
-- [ ] Yerel yanıt süresi ölçümü (`NFR-3`: < 500 ms)
+- [x] Yerel yanıt süresi ölçümü (`NFR-3`: < 500 ms) — `scripts/measure_latency.py` ile doğrulandı (maks 52.18 ms)
 - [ ] Görev tablosundaki elle deneme satırlarının (demo modu + gerçek Firebase) güncellenmesi
 - [ ] UAT sırasında bulunan ufak hataların giderilmesi
 
