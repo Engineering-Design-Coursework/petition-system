@@ -6,7 +6,7 @@ Testlerde ve Firebase ayarlanmamışken demo modunda kullanılır. Program kapan
 from dataclasses import replace
 
 from app.domain.errors import AlreadySignedError, PetitionNotFoundError
-from app.domain.models import Petition, Signature
+from app.domain.models import Petition, PetitionStatus, Signature
 from app.domain.search import matches_query
 
 
@@ -77,4 +77,10 @@ class InMemoryPetitionRepository:
 
     def close_petition(self, petition_id: str) -> Petition:
         """GÖREV T3.1 — Kampanyayı CLOSED yapıp kopyasını döner; yoksa PetitionNotFoundError."""
-        raise NotImplementedError
+        petition = self._petitions.get(petition_id)
+        if petition is None:
+            raise PetitionNotFoundError(petition_id)
+
+        # Zaten kapalıysa yeniden kapatmak zararsız (hata yok)
+        petition.status = PetitionStatus.CLOSED
+        return replace(petition)

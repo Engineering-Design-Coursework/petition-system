@@ -15,7 +15,7 @@ from fastapi import APIRouter, Form, Request
 from fastapi.responses import RedirectResponse
 
 from app.domain.eligibility import SignBlockReason
-from app.domain.errors import NotEligibleError, ValidationError
+from app.domain.errors import NotAuthorizedError, NotEligibleError, ValidationError
 from app.domain.progress import progress_percent
 from app.domain.share import build_share_links
 from app.routes.deps import (
@@ -134,9 +134,14 @@ def petition_detail(
     request: Request,
     petition_id: str,
     signed: int = 0,
+    closed: int = 0,
 ):
     petition = petition_service(request).get(petition_id)
-    message = "İmzanız alındı, teşekkürler!" if signed == 1 else None
+    message = None
+    if signed == 1:
+        message = "İmzanız alındı, teşekkürler!"
+    elif closed == 1:
+        message = "Kampanya imzaya kapatıldı."
 
     return render(
         request,
@@ -196,7 +201,26 @@ def petition_close(request: Request, petition_id: str):
     - NotAuthorizedError yakalanırsa 403 ile detay sayfasını Türkçe hata mesajıyla çizer.
     - Başarılıysa 303 ile /petitions/{petition_id}?closed=1 adresine yönlendirir.
     """
-    raise NotImplementedError
+    user = current_user(request)
+    if user is None:
+        return login_redirect(f"/petitions/{petition_id}")
+
+    try:
+        petition_service(request).close(user, petition_id)
+    except NotAuthorizedError:
+        petition = petition_service(request).get(petition_id)
+        return render(
+            request,
+            "petitions/detail.html",
+            _petition_detail_context(
+                request,
+                petition,
+                error="Bu kampanyayı yalnızca kampanya sahibi kapatabilir.",
+            ),
+            status_code=403,
+        )
+
+    return RedirectResponse(url=f"/petitions/{petition_id}?closed=1", status_code=303)
 
 
 @router.get("/search", name="search")

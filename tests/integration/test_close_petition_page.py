@@ -1,12 +1,7 @@
 """T3.1 — Kampanya kapatma sayfası (POST /petitions/{id}/close). Entegrasyon testleri."""
 
-import pytest
-
 from app.domain.models import PetitionStatus
 from tests.helpers import EMAIL_USER, login, make_petition
-
-# GÖREV T3.1 — kodu yazınca BU SATIRI SİL:
-pytestmark = pytest.mark.xfail(strict=True, reason="T3.1 henüz yapılmadı")
 
 
 def test_should_redirect_to_login_when_anonymous_user_closes_petition(client, repo):

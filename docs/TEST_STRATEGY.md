@@ -1,6 +1,6 @@
 # Test Stratejisi
 
-**Son güncelleme:** 13 Ekim 2026
+**Son güncelleme:** 11 Aralık 2026
 
 Bu belge CEN315 *Introduction to Test Engineering* dersinin 1–4. hafta konularının projeye nasıl uygulandığını anlatır.
 Raporun "Project Materials" bölümündeki test anlatımının kaynağıdır.
@@ -28,10 +28,10 @@ Her gereksinim test edilebilir (ölçülebilir) yazıldı — *testability revie
 | FR-7 | Bir kullanıcı bir kampanyayı en fazla bir kez imzalar (eşzamanlı isteklerde bile) | T1.5, T2.2, T2.5, T2.6 |
 | FR-8 | İlerleme yüzdesi aşağı yuvarlanır, %100'ü geçmez; sayfa yenilenmeden ≤ 5 sn'de güncellenir | T1.3, T2.5 |
 | FR-9 | X, Facebook, WhatsApp, LinkedIn, Telegram paylaşım linkleri ve Open Graph etiketleri üretilir | T2.3, T1.7, T2.5 |
-| FR-10 | Kampanya sahibi kampanyayı imzaya kapatabilir | T3.1 (Faz 3) |
+| FR-10 | Kampanya sahibi kampanyayı imzaya kapatabilir; başkası kapatamaz (403), kapalı kampanya imzalanamaz | T3.1, T2.1 |
 | NFR-1 | Güvenlik: kimlik yalnızca sunucuda doğrulanmış Firebase token'ından gelir; kullanıcı içeriği HTML olarak kaçışlanır (XSS); girişten sonra yalnızca site içi adrese dönülür | T2.4, T1.7 (XSS), `test_infrastructure.py` |
-| NFR-2 | Kullanılabilirlik: sayfalar 360 px genişlikte (telefon) düzgün görünür; arayüz Türkçe | T1.8 (elle), UAT |
-| NFR-3 | Performans: sayfalar yerelde < 500 ms yanıt verir | Faz 3 ölçüm |
+| NFR-2 | Kullanılabilirlik: sayfalar 360 px genişlikte (telefon) düzgün görünür; arayüz Türkçe; temel WCAG 2.1 AA kontrolleri (ana içeriğe atlama, etiketli gezinme, `aria-live` ilerleme, `role="alert"` hatalar, metin kontrastı ≥ 4.5:1) | T1.8 (elle), T3.8, UAT |
+| NFR-3 | Performans: sayfalar yerelde < 500 ms yanıt verir | T4.2 (`scripts/measure_latency.py`, maks 52.18 ms ✅) |
 | NFR-4 | Sürdürülebilirlik: domain + services branch coverage ≥ %85 | T3.2 |
 
 ## 3. Kalite öncelikleri (ISO/IEC 25010)
@@ -161,12 +161,13 @@ RPN = Olasılık (L) × Etki (I) × Tespit zorluğu (D), 1–5 ölçeği. Yükse
 
 - **ruff**: stil + olası hatalar (pyflakes, bugbear, pyupgrade, import sırası); CI'da zorunlu.
 - **Gereksinim incelemesi** (§2) ve her PR'da **kod incelemesi** (en az bir ekip üyesi).
-- **GitHub secret scanning** (sızan anahtarlar), Faz 3'te **pip-audit** (bağımlılık açıkları).
+- **GitHub secret scanning** (sızan anahtarlar) ve **pip-audit** (bağımlılık açıkları, T3.7): `requirements-dev.txt`
+  içindeki tüm paketler PyPI açık veritabanına karşı taranır; bilinen bir açık varsa CI başarısız olur.
 
 ## 11. CI hattı (Hafta 3)
 
 `.github/workflows/ci.yml` — her PR'da ve `main`'e her push'ta: checkout → Python 3.13 + pip önbelleği → paket kurulumu →
-`ruff check` + `ruff format --check` → `pytest --cov=app --cov-branch` → görev özet tablosu (Actions özet sayfası) →
+`ruff check` + `ruff format --check` → `pip-audit -r requirements-dev.txt` (T3.7) → `pytest --cov=app --cov-branch` → görev özet tablosu (Actions özet sayfası) →
 HTML coverage raporu (indirilebilir artifact). Hedef süre < 2 dk. `main` dalında "CI geçmeden merge yok" kuralı.
 
 ## 12. Kapsam (coverage) ve mutation testing (Hafta 4)
@@ -177,3 +178,22 @@ HTML coverage raporu (indirilebilir artifact). Hedef süre < 2 dk. `main` dalın
   öldürülen / (toplam − eşdeğer). Hayatta kalan mutantlar incelenip ya yeni test yazılır ya da eşdeğer olarak belgelenir.
   Not: mutmut Windows'ta doğrudan çalışmaz; CI (Linux) ya da WSL üzerinden çalıştırılır.
 - Sonuçlar (yüzde, mutation score, örnek hayatta kalan mutant) final raporuna eklenir.
+
+## 13. Performans ölçümü (NFR-3, T4.2)
+
+11 Aralık 2026 tarihinde `python scripts/measure_latency.py` ile demo modundaki yerel `uvicorn` sunucusuna
+(20 örnek kampanya yüklü) her uç nokta için 20'şer HTTP isteği gönderilerek ölçüldü (hedef: `< 500 ms`):
+
+| Uç nokta | Ortalama (ms) | Medyan p50 (ms) | p95 (ms) | Maks (ms) | Durum |
+|---|---:|---:|---:|---:|---|
+| `GET /health` | 4.72 | 2.62 | 22.77 | 24.53 | ✅ < 500 ms |
+| `GET /` | 15.53 | 15.15 | 28.89 | 52.18 | ✅ < 500 ms |
+| `GET /petitions` | 13.24 | 14.29 | 28.22 | 29.29 | ✅ < 500 ms |
+| `GET /petitions/new` | 10.69 | 4.19 | 26.75 | 36.77 | ✅ < 500 ms |
+| `GET /petitions/1` | 11.11 | 4.35 | 27.55 | 31.00 | ✅ < 500 ms |
+| `GET /petitions/1/progress` | 4.51 | 2.93 | 16.98 | 18.21 | ✅ < 500 ms |
+| `GET /search?q=kampus` | 12.55 | 5.59 | 26.11 | 28.58 | ✅ < 500 ms |
+| `GET /login` | 6.67 | 4.18 | 17.79 | 30.63 | ✅ < 500 ms |
+| `POST /petitions/1/close` | 3.85 | 3.09 | 4.39 | 16.18 | ✅ < 500 ms |
+
+Tüm uç noktalar en yüksek değerde bile 500 ms sınırının oldukça altında kaldı (`NFR-3` sağlandı).

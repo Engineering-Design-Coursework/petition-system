@@ -145,4 +145,10 @@ class FirestorePetitionRepository:
 
         Kampanya yoksa PetitionNotFoundError fırlatır.
         """
-        raise NotImplementedError
+        document = self._db.collection("petitions").document(petition_id)
+        if not document.get().exists:
+            raise PetitionNotFoundError(petition_id)
+
+        # Yalnızca status alanı değişir; diğer alanlara (ör. imza sayısı) dokunulmaz
+        document.update({"status": PetitionStatus.CLOSED.value})
+        return _petition_from_snapshot(document.get())

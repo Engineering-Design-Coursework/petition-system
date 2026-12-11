@@ -10,9 +10,6 @@ import pytest
 
 from tests.helpers import EMAIL_USER, login, make_petition
 
-# GÖREV T3.8 — şablonları düzeltince BU SATIRI SİL:
-pytestmark = pytest.mark.xfail(strict=True, reason="T3.8 henüz yapılmadı")
-
 
 class _TagCollector(HTMLParser):
     def __init__(self):

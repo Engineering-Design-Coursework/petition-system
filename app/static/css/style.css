@@ -1,7 +1,9 @@
-/* Genel görünüm. Renkler ilk taslaktaki (tan) navbar'dan alındı. */
+/* Genel görünüm. Renkler ilk taslaktaki (tan) navbar'dan alındı.
+   T3.8: metin/arka plan kontrastı WCAG AA (≥ 4.5:1) sağlayacak şekilde koyulaştırıldı. */
 :root {
     --brand: tan;
-    --brand-dark: #a0825a;
+    --brand-dark: #8a6a40;  /* beyaz yazıyla 4.98:1 */
+    --nav-text: #222;        /* tan üzerinde 8.07:1 */
     --text: #222;
     --muted: #666;
     --bg: #faf8f5;
@@ -28,12 +30,30 @@ body {
     background-color: var(--brand);
 }
 
-.navbar a, .navbar a:visited, .link-button { color: aliceblue; text-decoration: none; }
+.navbar a, .navbar a:visited, .link-button { color: var(--nav-text); text-decoration: none; }
 .brand { font-weight: 700; font-size: 1.2rem; }
 .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
-.nav-user { color: #fff; font-size: 0.9rem; }
+.nav-user { color: var(--nav-text); font-size: 0.9rem; }
 .link-button { background: none; border: none; cursor: pointer; font: inherit; padding: 0; }
 .inline { display: inline; }
+
+/* Erişilebilirlik (T3.8) */
+.skip-link {
+    position: absolute;
+    left: 0.5rem;
+    top: -3rem;
+    background: #fff;
+    color: var(--text);
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    z-index: 10;
+}
+.skip-link:focus { top: 0.5rem; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+    outline: 3px solid #1a5fb4;
+    outline-offset: 2px;
+}
+main:focus { outline: none; }
 
 .container { max-width: 860px; margin: 0 auto; padding: 1.5rem 1rem; }
 .footer { text-align: center; color: var(--muted); padding: 2rem 1rem; font-size: 0.85rem; }

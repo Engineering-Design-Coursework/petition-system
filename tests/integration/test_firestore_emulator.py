@@ -15,9 +15,6 @@ from app.domain.models import Signature
 from app.repositories.firestore import FirestorePetitionRepository
 from tests.helpers import FIXED_NOW, make_petition
 
-# GÖREV T3.4 — emülatörde doğrulayıp belgelendirince BU SATIRI SİL:
-pytestmark = pytest.mark.xfail(strict=True, reason="T3.4 henüz yapılmadı")
-
 ROOT = Path(__file__).resolve().parents[2]
 HAS_EMULATOR = bool(os.getenv("FIRESTORE_EMULATOR_HOST"))
 

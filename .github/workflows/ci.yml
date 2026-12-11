@@ -1,5 +1,5 @@
 # Her pull request'te ve main'e her push'ta otomatik kontrol (CEN315 Hafta 3: CI pipeline).
-# Sıra: statik analiz -> tarayıcı kurulumu -> testler + coverage -> özet tablo -> coverage raporu (indirilebilir)
+# Sıra: statik analiz -> güvenlik taraması -> tarayıcı kurulumu -> testler + coverage -> özet tablo -> coverage raporu (indirilebilir)
 name: CI
 
 on:
@@ -31,6 +31,10 @@ jobs:
         run: |
           ruff check .
           ruff format --check .
+
+      # Bağımlılıklarda bilinen güvenlik açığı (CVE/PYSEC/GHSA) varsa adım başarısız olur (T3.7)
+      - name: Güvenlik taraması (pip-audit)
+        run: pip-audit -r requirements-dev.txt
 
       - name: Playwright tarayıcılarını kur
         run: playwright install --with-deps chromium

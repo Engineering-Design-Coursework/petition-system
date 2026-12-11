@@ -4,4 +4,5 @@ pytest-cov==7.1.0
 httpx2==2.13.1
 ruff==0.17.0
 playwright
+pip-audit==2.10.1
 mutmut
