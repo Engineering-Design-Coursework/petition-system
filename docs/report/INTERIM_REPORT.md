@@ -4,7 +4,7 @@
   References marked (verify) must be checked before submission.
 -->
 
-> **Last updated:** 31 October 2026 — all 197 automated tests pass; T2.6 Firestore repository merged, verified with live database checks and covered by fake-client unit tests.
+> **Last updated:** 11 December 2026 — T3.1 campaign closing (FR-10) implemented; 218 automated tests pass, 97 % branch coverage.
 
 <div align="center">
 
@@ -413,6 +413,14 @@ The following parts are complete:
 | T2.5 | Signing page, live progress, sharing | Done |
 | T2.6 | Firestore repository (fake-client unit tests) | Done |
 | T2.7 | Firebase sign-in page (e-mail + SMS) | Done |
+| T3.1 | Campaign closing by its owner (FR-10) | Done (Phase 3) |
+
+**Phase 3 update (11 December 2026).** Campaign closing (T3.1, FR-10) is implemented. Only the owner sees the
+"close" form on an open campaign; the server checks ownership again and answers other users with HTTP 403, so the
+decision never depends on the hidden form. Closing is idempotent in both the in-memory and the Firestore repository
+(only the `status` field is updated, the signature count is kept), and a closed campaign hides the sign button and
+rejects signatures through the existing eligibility rule (T2.1). Fourteen contract tests (nine unit, five integration)
+cover the repository, service and page levels.
 
 T2.6 is tested with a fake Firestore client; the transaction behaviour is emulated, so repeatable Firestore Emulator
 tests remain planned for Phase 3. The 360 px manual mobile check

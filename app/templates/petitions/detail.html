@@ -11,7 +11,7 @@
 {% endblock %}
 
 {% block content %}
-<article class="petition">
+<article class="petition" data-status="{{ petition.status.value }}">
     <h1>{{ petition.title }}</h1>
 
     {% if message %}<p class="notice" data-message>{{ message }}</p>{% endif %}
@@ -19,9 +19,20 @@
 
     {% include "partials/progress.html" %}
 
-    <form method="post" action="{{ path_for('petition_sign', petition_id=petition.id) }}">
-        <button type="submit" class="button">Bu kampanyayı imzala</button>
-    </form>
+    {% if petition.status.value == "closed" %}
+        <p class="notice">Bu kampanya imzaya kapalı.</p>
+    {% else %}
+        <form method="post" action="{{ path_for('petition_sign', petition_id=petition.id) }}">
+            <button type="submit" class="button">Bu kampanyayı imzala</button>
+        </form>
+
+        {# Kapatma formu yalnızca kampanya sahibine görünür; yetki kontrolü yine sunucuda yapılır #}
+        {% if user and user.uid == petition.owner_uid %}
+        <form method="post" action="{{ path_for('petition_close', petition_id=petition.id) }}" data-close-form>
+            <button type="submit" class="button secondary">Kampanyayı imzaya kapat</button>
+        </form>
+        {% endif %}
+    {% endif %}
 
     <div class="description">{{ petition.description }}</div>
 
