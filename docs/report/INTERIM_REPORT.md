@@ -4,7 +4,7 @@
   References marked (verify) must be checked before submission.
 -->
 
-> **Last updated:** 11 December 2026 — T3.1 campaign closing (FR-10) implemented; 218 automated tests pass, 97 % branch coverage.
+> **Last updated:** 11 December 2026 — T3.1 campaign closing (FR-10) and T3.7 dependency scanning (pip-audit in CI) implemented; 220 automated tests pass.
 
 <div align="center">
 
@@ -351,7 +351,7 @@ Risks were scored with RPN = likelihood × impact × detectability (1–5 each);
 #### 3.3.5. Continuous integration and quality measurement
 
 On every pull request and every push to `main` GitHub Actions installs the dependencies, runs ruff (static analysis and formatting),
-runs the test suite with branch coverage, publishes a task-status table on the run summary page and uploads an HTML
+scans all pinned dependencies for known vulnerabilities with pip-audit (added in Phase 3), runs the test suite with branch coverage, publishes a task-status table on the run summary page and uploads an HTML
 coverage report. Branch coverage of the domain and service layers is targeted at 85 % or more; because coverage only
 measures reachability, mutation testing with mutmut will be added in Phase 3 to measure whether the assertions detect
 injected faults.
@@ -414,6 +414,7 @@ The following parts are complete:
 | T2.6 | Firestore repository (fake-client unit tests) | Done |
 | T2.7 | Firebase sign-in page (e-mail + SMS) | Done |
 | T3.1 | Campaign closing by its owner (FR-10) | Done (Phase 3) |
+| T3.7 | Dependency vulnerability scan (pip-audit in CI) | Done (Phase 3) |
 
 **Phase 3 update (11 December 2026).** Campaign closing (T3.1, FR-10) is implemented. Only the owner sees the
 "close" form on an open campaign; the server checks ownership again and answers other users with HTTP 403, so the
@@ -421,6 +422,10 @@ decision never depends on the hidden form. Closing is idempotent in both the in-
 (only the `status` field is updated, the signature count is kept), and a closed campaign hides the sign button and
 rejects signatures through the existing eligibility rule (T2.1). Fourteen contract tests (nine unit, five integration)
 cover the repository, service and page levels.
+
+Dependency scanning (T3.7) was added to the CI pipeline: after installation, `pip-audit -r requirements-dev.txt`
+checks every runtime and development dependency against the Python Packaging Advisory Database and fails the run if a
+known vulnerability is reported. The first scan on 11 December 2026 found no known vulnerabilities.
 
 T2.6 is tested with a fake Firestore client; the transaction behaviour is emulated, so repeatable Firestore Emulator
 tests remain planned for Phase 3. The 360 px manual mobile check

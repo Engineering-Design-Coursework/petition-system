@@ -161,12 +161,13 @@ RPN = Olasılık (L) × Etki (I) × Tespit zorluğu (D), 1–5 ölçeği. Yükse
 
 - **ruff**: stil + olası hatalar (pyflakes, bugbear, pyupgrade, import sırası); CI'da zorunlu.
 - **Gereksinim incelemesi** (§2) ve her PR'da **kod incelemesi** (en az bir ekip üyesi).
-- **GitHub secret scanning** (sızan anahtarlar), Faz 3'te **pip-audit** (bağımlılık açıkları).
+- **GitHub secret scanning** (sızan anahtarlar) ve **pip-audit** (bağımlılık açıkları, T3.7): `requirements-dev.txt`
+  içindeki tüm paketler PyPI açık veritabanına karşı taranır; bilinen bir açık varsa CI başarısız olur.
 
 ## 11. CI hattı (Hafta 3)
 
 `.github/workflows/ci.yml` — her PR'da ve `main`'e her push'ta: checkout → Python 3.13 + pip önbelleği → paket kurulumu →
-`ruff check` + `ruff format --check` → `pytest --cov=app --cov-branch` → görev özet tablosu (Actions özet sayfası) →
+`ruff check` + `ruff format --check` → `pip-audit -r requirements-dev.txt` (T3.7) → `pytest --cov=app --cov-branch` → görev özet tablosu (Actions özet sayfası) →
 HTML coverage raporu (indirilebilir artifact). Hedef süre < 2 dk. `main` dalında "CI geçmeden merge yok" kuralı.
 
 ## 12. Kapsam (coverage) ve mutation testing (Hafta 4)
