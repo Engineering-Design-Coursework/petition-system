@@ -3,11 +3,6 @@
 import re
 from pathlib import Path
 
-import pytest
-
-
-
-
 ROOT = Path(__file__).resolve().parents[2]
 CI_FILE = ROOT / ".github" / "workflows" / "ci.yml"
 PYPROJECT_FILE = ROOT / "pyproject.toml"
