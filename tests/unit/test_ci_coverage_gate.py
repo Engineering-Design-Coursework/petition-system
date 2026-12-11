@@ -5,8 +5,8 @@ from pathlib import Path
 
 import pytest
 
-# GÖREV T3.2 — kodu yazınca BU SATIRI SİL:
-pytestmark = pytest.mark.xfail(strict=True, reason="T3.2 henüz yapılmadı")
+
+
 
 ROOT = Path(__file__).resolve().parents[2]
 CI_FILE = ROOT / ".github" / "workflows" / "ci.yml"
