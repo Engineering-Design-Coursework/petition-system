@@ -4,7 +4,7 @@
   References marked (verify) must be checked before submission.
 -->
 
-> **Last updated:** 11 December 2026 — T3.1 campaign closing (FR-10) and T3.7 dependency scanning (pip-audit in CI) implemented; 220 automated tests pass.
+> **Last updated:** 11 December 2026 — T3.1 campaign closing (FR-10) T3.7 dependency scanning (pip-audit in CI) and T3.8 accessibility checks implemented; 226 automated tests pass.
 
 <div align="center">
 
@@ -415,6 +415,7 @@ The following parts are complete:
 | T2.7 | Firebase sign-in page (e-mail + SMS) | Done |
 | T3.1 | Campaign closing by its owner (FR-10) | Done (Phase 3) |
 | T3.7 | Dependency vulnerability scan (pip-audit in CI) | Done (Phase 3) |
+| T3.8 | Accessibility checks (WCAG 2.1 basics) | Done (Phase 3) |
 
 **Phase 3 update (11 December 2026).** Campaign closing (T3.1, FR-10) is implemented. Only the owner sees the
 "close" form on an open campaign; the server checks ownership again and answers other users with HTTP 403, so the
@@ -426,6 +427,17 @@ cover the repository, service and page levels.
 Dependency scanning (T3.7) was added to the CI pipeline: after installation, `pip-audit -r requirements-dev.txt`
 checks every runtime and development dependency against the Python Packaging Advisory Database and fails the run if a
 known vulnerability is reported. The first scan on 11 December 2026 found no known vulnerabilities.
+
+Accessibility (T3.8) was reviewed against basic WCAG 2.1 success criteria (W3C, 2018). Every page now declares
+Turkish as its language, starts with a "skip to main content" link that becomes visible on keyboard focus, and has a
+labelled navigation landmark and a `main` landmark. The live progress bar is an `aria-live="polite"` region with a
+labelled `<progress>` element, so screen readers can announce new signatures without interrupting the user. Error
+messages use `role="alert"` and success messages `role="status"`; invalid form fields are marked with `aria-invalid`
+and linked to their error text through `aria-describedby`. Six automated tests check these properties. A manual
+review also found insufficient colour contrast that the tests do not cover: navigation links on the tan header
+(1.84:1) and white text on the primary buttons (3.6:1) were below the 4.5:1 AA threshold. The link colour was
+darkened to 8.07:1 and the button colour to 4.98:1, and a visible focus outline was added. Keyboard navigation of the
+skip link was checked in a browser. No screen-reader test with real users has been carried out yet.
 
 T2.6 is tested with a fake Firestore client; the transaction behaviour is emulated, so repeatable Firestore Emulator
 tests remain planned for Phase 3. The 360 px manual mobile check
@@ -502,6 +514,8 @@ Meszaros, G. (2007). *xUnit test patterns: Refactoring test code*. Addison-Wesle
 
 UK Parliament. (n.d.). *Petitions: UK Government and Parliament*. Retrieved October 13, 2026, from
 https://petition.parliament.uk/help
+
+W3C. (2018). *Web Content Accessibility Guidelines (WCAG) 2.1* (W3C Recommendation). https://www.w3.org/TR/WCAG21/
 
 Wright, S. (2016). 'Success' and online political participation: The case of Downing Street e-petitions.
 *Information, Communication & Society, 19*(6), 843–857. https://doi.org/10.1080/1369118X.2015.1080285
