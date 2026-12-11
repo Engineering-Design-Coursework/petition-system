@@ -14,8 +14,8 @@
 <article class="petition" data-status="{{ petition.status.value }}">
     <h1>{{ petition.title }}</h1>
 
-    {% if message %}<p class="notice" data-message>{{ message }}</p>{% endif %}
-    {% if error %}<p class="error" data-error>{{ error }}</p>{% endif %}
+    {% if message %}<p class="notice" data-message role="status">{{ message }}</p>{% endif %}
+    {% if error %}<p class="error" data-error role="alert">{{ error }}</p>{% endif %}
 
     {% include "partials/progress.html" %}
 

@@ -4,7 +4,7 @@
 
 {% block content %}
 <h1>Giriş</h1>
-{% if error %}<p class="error">{{ error }}</p>{% endif %}
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
 
 {% if settings.use_firebase %}
     {# Firebase girişi: static/js/auth.js bu bölümü kullanır #}

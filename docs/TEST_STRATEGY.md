@@ -30,7 +30,7 @@ Her gereksinim test edilebilir (ölçülebilir) yazıldı — *testability revie
 | FR-9 | X, Facebook, WhatsApp, LinkedIn, Telegram paylaşım linkleri ve Open Graph etiketleri üretilir | T2.3, T1.7, T2.5 |
 | FR-10 | Kampanya sahibi kampanyayı imzaya kapatabilir; başkası kapatamaz (403), kapalı kampanya imzalanamaz | T3.1, T2.1 |
 | NFR-1 | Güvenlik: kimlik yalnızca sunucuda doğrulanmış Firebase token'ından gelir; kullanıcı içeriği HTML olarak kaçışlanır (XSS); girişten sonra yalnızca site içi adrese dönülür | T2.4, T1.7 (XSS), `test_infrastructure.py` |
-| NFR-2 | Kullanılabilirlik: sayfalar 360 px genişlikte (telefon) düzgün görünür; arayüz Türkçe | T1.8 (elle), UAT |
+| NFR-2 | Kullanılabilirlik: sayfalar 360 px genişlikte (telefon) düzgün görünür; arayüz Türkçe; temel WCAG 2.1 AA kontrolleri (ana içeriğe atlama, etiketli gezinme, `aria-live` ilerleme, `role="alert"` hatalar, metin kontrastı ≥ 4.5:1) | T1.8 (elle), T3.8, UAT |
 | NFR-3 | Performans: sayfalar yerelde < 500 ms yanıt verir | Faz 3 ölçüm |
 | NFR-4 | Sürdürülebilirlik: domain + services branch coverage ≥ %85 | T3.2 |
 

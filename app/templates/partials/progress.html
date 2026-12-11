@@ -1,9 +1,11 @@
 {# İlerleme çubuğu. htmx her 5 saniyede /petitions/<id>/progress adresinden bu parçayı yeniler.
-   data-count / data-goal / data-percent testler tarafından okunur — SİLMEYİN. #}
+   data-count / data-goal / data-percent testler tarafından okunur — SİLMEYİN.
+   aria-live="polite": imza sayısı değişince ekran okuyucu kullanıcıyı bölmeden duyurur. #}
 <div id="progress" class="progress"
      hx-get="{{ path_for('petition_progress', petition_id=petition.id) }}"
      hx-trigger="every 5s" hx-swap="outerHTML"
+     aria-live="polite"
      data-count="{{ petition.signature_count }}" data-goal="{{ petition.goal }}" data-percent="{{ percent }}">
-    <progress value="{{ percent }}" max="100">%{{ percent }}</progress>
+    <progress value="{{ percent }}" max="100" aria-label="İmza hedefine ilerleme">%{{ percent }}</progress>
     <p><strong>{{ petition.signature_count }}</strong> / {{ petition.goal }} imza (%{{ percent }})</p>
 </div>
