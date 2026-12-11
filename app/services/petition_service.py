@@ -1,7 +1,7 @@
 """Kampanya iş mantığı (tests/unit/test_petition_service.py)."""
 
 from app.clock import Clock
-from app.domain.errors import PetitionNotFoundError, ValidationError
+from app.domain.errors import NotAuthorizedError, PetitionNotFoundError, ValidationError
 from app.domain.models import Petition, User
 from app.domain.validation import validate_petition_input
 from app.repositories.base import PetitionRepository
@@ -67,4 +67,7 @@ class PetitionService:
         - `petition.owner_uid != user.uid` ise NotAuthorizedError fırlat.
         - Aksi halde self.repo.close_petition(petition_id) sonucunu döner.
         """
-        raise NotImplementedError
+        petition = self.get(petition_id)  # yoksa PetitionNotFoundError
+        if petition.owner_uid != user.uid:
+            raise NotAuthorizedError
+        return self.repo.close_petition(petition_id)

@@ -11,9 +11,6 @@ from app.services.signature_service import SignatureService
 from tests.helpers import EMAIL_USER, PHONE_USER, make_petition
 from tests.unit.test_firestore_repository import FakeDocument, FakeFirestoreClient
 
-# GÖREV T3.1 — kodu yazınca BU SATIRI SİL:
-pytestmark = pytest.mark.xfail(strict=True, reason="T3.1 henüz yapılmadı")
-
 
 class _UpdatableFakeDocument(FakeDocument):
     def update(self, changes):
