@@ -42,7 +42,7 @@ jobs:
       - name: Testler + branch coverage (pytest)
         run: |
           set -o pipefail
-          python -m pytest --cov=app --cov-branch --cov-report=term --cov-report=html | tee pytest.log
+          python -m pytest --cov=app --cov-branch --cov-fail-under=85 --cov-report=term --cov-report=html | tee pytest.log
 
       - name: Görev özeti
         if: always()
