@@ -2,11 +2,6 @@
 
 from pathlib import Path
 
-import pytest
-
-# GÖREV T3.7 — kodu yazınca BU SATIRI SİL:
-pytestmark = pytest.mark.xfail(strict=True, reason="T3.7 henüz yapılmadı")
-
 ROOT = Path(__file__).resolve().parents[2]
 WORKFLOWS_DIR = ROOT / ".github" / "workflows"
 REQ_DEV = ROOT / "requirements-dev.txt"
