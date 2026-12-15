@@ -28,6 +28,7 @@ select = ["E", "F", "W", "I", "B", "UP"]
 ignore = ["B008"]
 
 [tool.mutmut]
-paths_to_mutate = ["app/domain/", "app/services/petition_service.py"]
-also_copy = ["tests/", "pyproject.toml"]
-pytest_add_cli_args_test_selection = ["tests/unit"]
+paths_to_mutate = "app/domain/"
+backup = false
+runner = "pytest tests/unit/ -x -q"
+tests_dir = "tests/unit/"
