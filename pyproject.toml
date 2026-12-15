@@ -29,3 +29,4 @@ ignore = ["B008"]
 
 [tool.mutmut]
 paths_to_mutate = ["app/domain/", "app/services/petition_service.py"]
+source_paths = ["app/domain/", "app/services/petition_service.py"]
