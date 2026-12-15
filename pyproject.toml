@@ -28,6 +28,4 @@ select = ["E", "F", "W", "I", "B", "UP"]
 ignore = ["B008"]
 
 [tool.mutmut]
-paths_to_mutate= "app/services/petition_service.py"
-backup= false
-runner = "pytest tests/unit/ -x -q"
+paths_to_mutate = ["app/domain/", "app/services/petition_service.py"]
