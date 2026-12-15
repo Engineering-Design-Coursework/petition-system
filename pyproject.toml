@@ -26,3 +26,8 @@ target-version = "py312"
 select = ["E", "F", "W", "I", "B", "UP"]
 # B008: FastAPI'de Form(...) varsayılan değer olarak kullanılır, bu normaldir.
 ignore = ["B008"]
+
+[tool.mutmut]
+paths_to_mutate= "app/services/petition_service.py"
+backup= false
+runner = "pytest tests/unit/ -x -q"
