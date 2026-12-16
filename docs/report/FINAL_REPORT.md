@@ -15,7 +15,7 @@ FACULTY OF ENGINEERING
 DEPARTMENT OF COMPUTER ENGINEERING
 
 **CEN317 ENGINEERING DESIGN**
-**FINAL REPORT**
+**PROJECT REPORT**
 
 **DESIGN AND IMPLEMENTATION OF A VERIFIED ONLINE PETITION PLATFORM**
 
@@ -32,7 +32,7 @@ ADANA
 
 ---
 
-## ABSTRACT
+## PROJECT ABSTRACT
 
 Online petition platforms enable citizens and members of an organisation to turn an individual concern into visible
 collective support. Their credibility, however, depends on whether the displayed signature count can be trusted:
@@ -61,8 +61,7 @@ benchmarks across nine endpoints recorded a maximum response time of **52.18 ms*
 threshold). The platform is deployed on Render (`https://petition-system-7sjp.onrender.com`) and verified with an
 automated post-deployment smoke test and end-to-end checks with real Firebase accounts.
 
-**Keywords:** online petition, duplicate signature prevention, Firebase Authentication, FastAPI, test-driven development,
-mutation testing
+**Keywords:** online petition, duplicate signature prevention, Firebase Authentication, FastAPI, test-driven development
 
 ---
 
@@ -70,16 +69,16 @@ mutation testing
 
 | Section | Page |
 |---|---|
-| ABSTRACT | i |
+| PROJECT ABSTRACT | i |
 | CONTENTS | ii |
 | ABBREVIATIONS AND SYMBOLS | iii |
 | LIST OF TABLES | iv |
 | LIST OF FIGURES | v |
 | 1. PROJECT INTRODUCTION | 1 |
 | 2. RELEVANT STUDIES AND LITERATURE REVIEW | 3 |
-| 3. PROJECT MATERIALS AND METHODOLOGY | 5 |
-| 4. IMPLEMENTATION, TESTING AND RESULTS | 9 |
-| 5. CONCLUSION AND FUTURE IMPROVEMENTS | 14 |
+| 3. PROJECT MATERIALS | 5 |
+| 4. THE PROJECT | 9 |
+| 5. CONCLUSIONS | 14 |
 | ACKNOWLEDGEMENTS | 16 |
 | REFERENCES | 17 |
 | ABOUT THE AUTHORS AND AUTHOR CONTRIBUTIONS | 19 |
@@ -225,7 +224,7 @@ and quality characteristics follow ISO/IEC 25010 (ISO/IEC, 2011).
 
 ---
 
-## 3. PROJECT MATERIALS AND METHODOLOGY
+## 3. PROJECT MATERIALS
 
 ### 3.1. Requirements
 
@@ -375,7 +374,7 @@ Risks were prioritised using RPN = Likelihood × Impact × Detectability (Table 
 
 ---
 
-## 4. IMPLEMENTATION, TESTING AND RESULTS
+## 4. THE PROJECT
 
 ### 4.1. Completed Features and Contract Task Status
 
@@ -521,7 +520,7 @@ Even the slowest individual request (**52.18 ms**) was nearly ten times faster t
 
 ---
 
-## 5. CONCLUSION AND FUTURE IMPROVEMENTS
+## 5. CONCLUSIONS
 
 This project delivered a complete, deployed and thoroughly verified online petition platform that satisfies all ten
 functional requirements (FR-1 through FR-10) and all four non-functional requirements (NFR-1 through NFR-4). Separating
