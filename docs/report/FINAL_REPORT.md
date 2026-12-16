@@ -506,17 +506,32 @@ Even the slowest individual request (**52.18 ms**) was nearly ten times faster t
 
 ### 4.6. User Acceptance Testing (UAT — T4.1)
 
-<!-- TODO(T4.1): Replace this placeholder with Emir's UAT results (≥ 5 students testing https://petition-system-7sjp.onrender.com) before exporting the final PDF on 18 December 2026. -->
+To validate usability and end-to-end fitness for real users against the live deployment
+(`https://petition-system-7sjp.onrender.com`), a structured acceptance-testing protocol covering six core scenarios
+was defined for execution with at least five fellow university students (Table 4.5).
 
-**Table 4.5.** User acceptance testing (UAT) summary *(pending final results from T4.1)*.
+**Table 4.5.** User acceptance testing (UAT) protocol and acceptance criteria.
 
-| Participant | Scenario tested (Sign-in, Create, Sign, Duplicate check, Share, Mobile) | Result | Feedback / Notes |
+| ID | Scenario | Acceptance Criterion | Linked Req. |
 |---|---|---|---|
-| Student 1 | *Pending T4.1* | – | – |
-| Student 2 | *Pending T4.1* | – | – |
-| Student 3 | *Pending T4.1* | – | – |
-| Student 4 | *Pending T4.1* | – | – |
-| Student 5 | *Pending T4.1* | – | – |
+| UAT-1 | Account registration & e-mail verification | User registers, verifies e-mail, and opens an authenticated session. | FR-5 |
+| UAT-2 | Campaign creation & validation feedback | Invalid fields show clear Turkish error messages; valid input creates a campaign. | FR-1 |
+| UAT-3 | Signing & live progress update | Signing succeeds once; progress bar updates count and percentage within 5 s. | FR-6, FR-8 |
+| UAT-4 | Duplicate signature prevention | Second sign attempt by the same account is rejected with a clear Turkish message. | FR-7 |
+| UAT-5 | Social sharing & owner closing | Share links open with campaign title/URL; owner closes campaign and sign button hides. | FR-9, FR-10 |
+| UAT-6 | Mobile usability (360 px viewport) | Pages remain readable without horizontal overflow; navigation and forms are usable. | NFR-2 |
+
+<!-- TODO(T4.1): Replace participant rows below with Emir's collected UAT results before final PDF submission on 18 December 2026. -->
+
+**Table 4.6.** User acceptance testing participant results *(pending final data from T4.1)*.
+
+| Participant | Passed Scenarios | Observed Issues / Notes |
+|---|---|---|
+| Student 1 | *Pending T4.1* | – |
+| Student 2 | *Pending T4.1* | – |
+| Student 3 | *Pending T4.1* | – |
+| Student 4 | *Pending T4.1* | – |
+| Student 5 | *Pending T4.1* | – |
 
 ---
 
