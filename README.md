@@ -19,7 +19,8 @@ Kullanıcılar toplumsal ya da kurum içi sorunlar için **imza kampanyası baş
 | Yayın | Render — https://petition-system-7sjp.onrender.com |
 
 Belgeler: [Proje planı](docs/PROJECT_PLAN.md) · [Test stratejisi](docs/TEST_STRATEGY.md) ·
-[Mimari kararlar](docs/DECISIONS.md) · [Ara rapor](docs/report/INTERIM_REPORT.md)
+[Mimari kararlar](docs/DECISIONS.md) · [Ara rapor](docs/report/INTERIM_REPORT.md) ·
+[Final raporu](docs/report/FINAL_REPORT.md)
 
 ---
 
