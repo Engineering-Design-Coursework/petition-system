@@ -6,7 +6,7 @@
     3) Send the .pdf to cen317engineeringdesign@gmail.com with ONLY the team number as the subject line.
 -->
 
-> **Last updated:** 16 December 2026 — all 23/23 contract tasks implemented; 228/230 tests pass locally (229/230 in CI with Playwright); 96 % overall line/branch coverage (100 % across domain, repositories, services and routes); 110/160 domain mutants killed (68.75 %); NFR-3 latency verified (max 52.18 ms < 500 ms). Pending: T4.1 UAT summary.
+> **Last updated:** 17 December 2026 — all 23/23 contract tasks implemented; 228/230 tests pass locally (229/230 in CI with Playwright); 96 % overall line/branch coverage (100 % across domain, repositories, services and routes); 110/160 domain mutants killed (68.75 %); NFR-3 latency verified (max 52.18 ms < 500 ms); T4.1 UAT completed with 5 students (no bugs reported).
 
 <div align="center">
 
@@ -521,17 +521,18 @@ was defined for execution with at least five fellow university students (Table 4
 | UAT-5 | Social sharing & owner closing | Share links open with campaign title/URL; owner closes campaign and sign button hides. | FR-9, FR-10 |
 | UAT-6 | Mobile usability (360 px viewport) | Pages remain readable without horizontal overflow; navigation and forms are usable. | NFR-2 |
 
-<!-- TODO(T4.1): Replace participant rows below with Emir's collected UAT results before final PDF submission on 18 December 2026. -->
+User acceptance testing was completed with five fellow university students against the live deployment; all five
+participants passed every scenario (UAT-1 through UAT-6) and **no bugs were reported** (Table 4.6).
 
-**Table 4.6.** User acceptance testing participant results *(pending final data from T4.1)*.
+**Table 4.6.** User acceptance testing participant results.
 
 | Participant | Passed Scenarios | Observed Issues / Notes |
 |---|---|---|
-| Student 1 | *Pending T4.1* | – |
-| Student 2 | *Pending T4.1* | – |
-| Student 3 | *Pending T4.1* | – |
-| Student 4 | *Pending T4.1* | – |
-| Student 5 | *Pending T4.1* | – |
+| Student 1 | 6 / 6 (UAT-1 – UAT-6) | No bugs reported. |
+| Student 2 | 6 / 6 (UAT-1 – UAT-6) | No bugs reported. |
+| Student 3 | 6 / 6 (UAT-1 – UAT-6) | No bugs reported. |
+| Student 4 | 6 / 6 (UAT-1 – UAT-6) | No bugs reported. |
+| Student 5 | 6 / 6 (UAT-1 – UAT-6) | No bugs reported. |
 
 ---
 
